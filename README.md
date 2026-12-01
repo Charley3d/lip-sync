@@ -1,3 +1,28 @@
+# Lip Sync for Blender 5.x
+
+This fork of [Charley3d/lip-sync](https://github.com/Charley3d/lip-sync) adds **Blender 5.x / Python 3.13** support. Upstream 2.3.2 installs on Blender 5.3 and then refuses to enable, because the bundled compiled wheels are Python 3.10 and 3.11 only.
+
+Release **2.3.3** keeps those wheels and adds CPython 3.13 wheels for `cffi` 1.17.1, `regex` 2024.11.6, `rpds-py` 0.24.0, and `charset-normalizer` 3.4.1 on Windows x64, Linux x64, macOS x64, and macOS arm64. Pure-Python wheels and Vosk are unchanged. Blender installs only the wheels that match the Python it ships:
+
+- **Blender 4.4 through 5.0** use Python 3.11
+- **Blender 5.1 and later**, including 5.3, use Python 3.13
+
+Maintainer credit stays with Charley 3D. The license stays [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html).
+
+## Install this fork
+
+1. Download the zip for your platform from the [v2.3.3 release](https://github.com/ecoay/lip-sync/releases/tag/v2.3.3).
+2. In Blender, go to **Edit > Preferences > Get Extensions > Install from Disk**.
+3. Select the zip, then enable **Lip Sync**.
+
+Searching the extensions catalog installs the upstream add-on, which does not include these Python 3.13 wheels.
+
+**Linux:** eSpeak needs the system library `libpcaudio0`. On Debian or Ubuntu, install it with `sudo apt install libpcaudio0`.
+
+**Recognition:** baking on a dry voice track recognizes far better than one with heavy reverb or pitch effects.
+
+---
+
 # 🗣️ Blender Lip Sync Addon
 
 Official Documentation: [https://docs.cgpoly.io](https://docs.cgpoly.io/lip-sync-documentation)
@@ -59,7 +84,7 @@ When you select a Language Model for the first time, Model file is downloaded an
 
 ## 🧩 Compatibility
 
-- Blender **4.4+**
+- Blender **4.4 through 5.0** (Python 3.11) and **5.1+** (Python 3.13)
 - Works on **Windows**, **macOS**, and **Linux**
 
 ## 🤝 Contribute
